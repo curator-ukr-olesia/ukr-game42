@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Острів Дієприкметників</title>
+<meta name="claude:search" content="Навчальна сторінка з української мови для 7 класу про дієприкметник: пояснення теми з таблицями та прикладами, а потім гра-квест із семи станцій на острові з маяком. Учні проходять тести, сортування, утворення форм, редагування, правопис не та творче завдання, збирають кристали світла. Яскраві мальовані морські ілюстрації, схожа на інтерактивний робочий зошит чи квест.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: весела пригода для семикласників, але правило — чітке і точне
+   IDEA: карта скарбів острова з маяком, що згас; 7 станцій = 7 кристалів світла
+   PICTURE: мальований острів з маяком, кораблем і пронумерованими станціями
+   COLOUR and TYPE: морська бірюза + пісок + кораловий акцент; Comfortaa для заголовків, Rubik для тексту
+   LAYOUT: пояснення стрічками-картками, далі карта-меню станцій і панель завдання */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0c1f2a);--ink:light-dark(#13303d,#e9f4f4);--soft:light-dark(#5a6f78,#a9c2c8);--sea:light-dark(#0e8a9a,#3cc4cf);--deep:light-dark(#0b5d6e,#082b38);--sand:light-dark(#ffe3a8,#3a3322);--coral:light-dark(#ff5b3a,#ff7a5c);--sun:#ffc23a;--card:light-dark(#ffffff,#123543);--line:light-dark(#e7dcc4,#24505f);--ok:light-dark(#1f9d55,#4ad083);--bad:light-dark(#d93a2b,#ff6b5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Rubik,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,light-dark(#7fd6e0,#0d3c4f) 0%,var(--sea) 55%,var(--deep) 100%);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,60px);color:#fff}
+.hero p{font-size:18px;max-width:34em;margin:0 0 1em}
+.legend{background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.55);border-radius:18px;padding:16px 18px;margin-bottom:24px}
+.hero .go{display:inline-flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn{background:var(--coral);color:#fff;font-weight:700;padding:10px 20px;text-decoration:none;display:inline-flex;align-items:center;border-radius:14px;min-height:44px}
+.btn.alt{background:#fff;color:var(--deep)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.hero .wrap>div{display:contents}.hero h1{order:1;font-size:clamp(28px,8.4vw,48px);margin:0}.hero svg{order:2;max-width:520px;margin:0 auto}.legend{order:3;margin:0}.hero .go{order:4}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Острів Дієприкметників</h1>
+   <div class="legend">
+    <p><b>Легенда.</b> Далеко в Морі Мови є острів Ознакія. На ньому стоїть Маяк Ознак: його світло допомагає кораблям-іменникам знайти свої ознаки. Але одного шторму буря Плутанина розбила Кришталеву Лампу на 7 кристалів і розкидала їх по острову.</p>
+    <p style="margin:0">Доглядач маяка, старий Дієслово, просить юнгу (тебе!) зібрати всі кристали. Кожен кристал охороняє завдання. Спершу вивчи мапу правил — без неї на острові легко заблукати.</p>
+   </div>
+   <div class="go"><a class="btn" href="#learn">Вивчити правила</a><a class="btn alt" href="#game">Одразу до гри</a></div>
+  </div>
+  <svg viewBox="0 0 640 420" role="img" aria-label="Острів з маяком, пальмами та кораблем у морі">
+   <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset="1" stop-color="#ffc23a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="isl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ed36b"/><stop offset="1" stop-color="#3f9a4c"/></linearGradient>
+    <g id="palm"><path d="M0 0c4-20 2-40-4-58" stroke="#8a5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-4-58c-22-8-36 2-44 14 16-6 30-6 44-14zm0 0c20-12 36-6 46 4-16-2-32-2-46-4zm0 0c-8-18-2-30 8-36-2 14-4 24-8 36zm0 0c-18 4-26 20-26 32 8-12 16-22 26-32z" fill="#2f8f3e"/></g>
+   </defs>
+   <circle cx="520" cy="70" r="46" fill="#ffd95a"/><circle cx="520" cy="70" r="70" fill="#ffd95a" opacity=".25"/>
+   <g fill="#fff" opacity=".85"><ellipse cx="120" cy="60" rx="46" ry="16"/><ellipse cx="150" cy="50" rx="30" ry="16"/><ellipse cx="360" cy="40" rx="36" ry="12"/></g>
+   <path d="M0 300 Q160 285 320 300 T640 300 V420 H0Z" fill="#0b6f80" opacity=".5"/>
+   <ellipse cx="300" cy="330" rx="250" ry="52" fill="#f6d488"/>
+   <ellipse cx="300" cy="316" rx="215" ry="44" fill="url(#isl)"/>
+   <path d="M300 104l26 0 10 200h-46z" fill="#fff"/>
+   <path d="M297 150h42l2 28h-46zm-4 70h50l2 30h-54z" fill="#ff5b3a"/>
+   <rect x="292" y="80" width="42" height="28" rx="4" fill="#13303d"/>
+   <rect x="298" y="84" width="30" height="20" rx="3" fill="#ffe680"/>
+   <path d="M288 80l25-26 25 26z" fill="#ff5b3a"/>
+   <circle cx="313" cy="94" r="60" fill="url(#glow)" class="beam"/>
+   <path d="M326 300h-26v-26a13 13 0 0 1 26 0z" fill="#13303d"/>
+   <use href="#palm" transform="translate(150 318)"/><use href="#palm" transform="translate(445 320) scale(-.9 .9)"/><use href="#palm" transform="translate(200 326) scale(.7)"/>
+   <g fill="#6ad0ff" stroke="#fff" stroke-width="2"><path d="M180 270l10-16 10 16-10 16z"/><path d="M420 262l9-14 9 14-9 14z"/><path d="M372 296l8-12 8 12-8 12z"/></g>
+   <g transform="translate(470 360)"><path d="M-50 0h100l-16 22h-68z" fill="#8a4b2a"/><path d="M0 0v-80" stroke="#5a3a20" stroke-width="5"/><path d="M4-76l44 60h-44z" fill="#fff"/><path d="M-4-70l-34 54h34z" fill="#ffe3a8"/><path d="M0-80l20 8-20 8z" fill="#ff5b3a"/></g>
+   <g stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"><path d="M40 380q15-8 30 0t30 0"/><path d="M560 400q15-8 30 0t30 0"/><path d="M90 300q12-6 24 0"/></g>
+   <g fill="#fff"><path d="M90 120q8-8 16 0 8-8 16 0" stroke="#13303d" stroke-width="3" fill="none"/><path d="M420 140q6-6 12 0 6-6 12 0" stroke="#13303d" stroke-width="3" fill="none"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.learn{background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.card .tag{display:inline-block;background:var(--sand);color:var(--ink);font-weight:700;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.def{background:var(--deep);color:#fff;border:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.def b{color:var(--sun)}
+.def svg{width:110px;height:110px}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.qs span{background:rgba(255,255,255,.18);border-radius:10px;padding:3px 10px;font-weight:700}
+ul.ex{list-style:none;padding:0;margin:0}ul.ex li{padding:6px 0;border-bottom:1px dashed var(--line)}ul.ex li:last-child{border:0}
+mark{background:light-dark(#ffe28a,#7a5d10);color:inherit;border-radius:4px;padding:0 3px}
+.suf{color:var(--coral);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{border-radius:16px;padding:14px}.act{background:light-dark(#dff6f3,#13434a)}.pas{background:light-dark(#ffe9e2,#4a2a24)}
+.box h4{margin:0 0 6px;font-size:18px}.box small{display:block;color:var(--soft);margin-bottom:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td.no{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}td.yes{color:var(--ok);font-weight:500}
+.wide{grid-column:1/-1}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.def{grid-template-columns:minmax(0,1fr)}.def svg{width:80px;height:80px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);text-decoration:none}.stack td:empty{display:none}}
+</style>
+<section class="band learn" id="learn">
+ <div class="wrap">
+  <h2>Мапа правил: що треба знати юнзі</h2>
+  <div class="grid">
+   <div class="card def wide">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0e8a9a"/><circle cx="50" cy="50" r="36" fill="#fff"/><path d="M50 18l8 32-8 32-8-32z" fill="#ff5b3a"/><path d="M50 50l8 0-8 32-8-32z" fill="#13303d"/><circle cx="50" cy="50" r="5" fill="#ffc23a"/></svg>
+    <div>
+     <p style="font-size:20px;margin:0 0 8px"><b>Дієприкметник</b> — це особлива форма дієслова, що виражає <b>ознаку предмета за дією</b>.</p>
+     <p style="margin:0">Прочитаний — такий, якого прочитали. Укритий — такий, якого вкрили. Сяючий — такий, який сяє. Побілілий — такий, який побілів.</p>
+     <div class="qs"><span>який?</span><span>яка?</span><span>яке?</span><span>які?</span></div>
+    </div>
+   </div>
+   <div class="card">
+    <span class="tag">Як прикметник</span>
+    <h3>Змінюється та узгоджується</h3>
+    <ul class="ex">
+     <li>Змінюється за <b>родами</b>: прочитан<span class="suf">ий</span> лист, прочитан<span class="suf">а</span> книжка, прочитан<span class="suf">е</span> оповідання</li>
+     <li>за <b>числами</b>: прочитан<span class="suf">і</span> книжки</li>
+     <li>за <b>відмінками</b>: про прочитан<span class="suf">у</span> книжку</li>
+     <li><b>Узгоджується</b> з іменником, від якого залежить.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <span class="tag">Як дієслово</span>
+    <h3>Має час і вид</h3>
+    <ul class="ex">
+     <li><b>Теперішній час</b>: тремтячий (той, що тремтить зараз)</li>
+     <li><b>Минулий час</b>: зів’ялий, розбитий</li>
+     <li><b>Вид</b>: недоконаний (сяючий) або доконаний (побілілий, зібраний)</li>
+    </ul>
+   </div>
+   <div class="card wide">
+    <span class="tag">Головний поділ</span>
+    <h3>Активні та пасивні дієприкметники</h3>
+    <div class="two">
+     <div class="box act"><h4>Активні</h4><small>ознака за дією, яку виконує сам предмет</small>
+      <p style="margin:0 0 4px"><b>Теперішнього часу:</b></p>
+      <ul class="ex"><li>жевріюча надія (надія жевріє)</li><li>дрижачий голос (голос дрижить)</li><li>тремтячий пес (пес тремтить)</li><li>ревучий потік (потік реве)</li></ul>
+      <p style="margin:8px 0 4px"><b>Минулого часу:</b></p>
+      <ul class="ex"><li>зів’ялі квіти (квіти зів’яли)</li><li>зміцнілі м’язи (м’язи зміцніли)</li></ul>
+     </div>
+     <div class="box pas"><h4>Пасивні</h4><small>ознака за дією, яку виконує над предметом хтось інший</small>
+      <p style="margin:0 0 4px"><b>Минулого часу:</b></p>
+      <ul class="ex"><li>розбитий посуд (хтось розбив)</li><li>викопана морква (хтось викопав)</li><li>побілені стіни (хтось побілив)</li></ul>
+      <p style="margin:10px 0 0;font-size:15px;color:var(--soft)">Підказка: спитай себе «предмет робить сам?» — тоді активний. «Над ним щось зробили?» — тоді пасивний.</p>
+     </div>
+    </div>
+   </div>
+   <div class="card">
+    <span class="tag">Кузня суфіксів</span>
+    <h3>Як утворюються</h3>
+    <ul class="ex">
+     <li><b>Активні теперішнього часу:</b> основа дієслова теперішнього часу + <span class="suf">-уч- (-юч-), -ач- (-яч-)</span><br>печуть → пек<span class="suf">уч</span>ий біль; тремтять → тремт<span class="suf">яч</span>а рука</li>
+     <li><b>Активні минулого часу:</b> основа інфінітива + <span class="suf">-л-</span><br>достигнути → достиг<span class="suf">л</span>ий</li>
+     <li><b>Пасивні минулого часу:</b> основа інфінітива + <span class="suf">-н- (-ен-, -єн-), -т-</span><br>зібрати → зібра<span class="suf">н</span>ий; бачити → бач<span class="suf">ен</span>ий; забути → забу<span class="suf">т</span>ий</li>
+    </ul>
+   </div>
+   <div class="card">
+    <span class="tag">Печера звуків</span>
+    <h3>Чергування приголосних</h3>
+    <table>
+     <thead><tr><th>Дієприкметник</th><th>Від дієслова</th><th>Чергування</th></tr></thead>
+     <tbody>
+      <tr><td>погоджений</td><td>погодити</td><td>[дж] — [д]</td></tr>
+      <tr><td>об’їжджений</td><td>об’їздити</td><td>[ждж] — [зд]</td></tr>
+      <tr><td>стрижений</td><td>стригти</td><td>[ж] — [г]</td></tr>
+      <tr><td>збережений</td><td>зберегти</td><td>[ж] — [г]</td></tr>
+      <tr><td>знижений</td><td>знизити</td><td>[ж] — [з]</td></tr>
+      <tr><td>зображений</td><td>зобразити</td><td>[ж] — [з]</td></tr>
+      <tr><td>оголошений</td><td>оголосити</td><td>[ш] — [с]</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="card wide">
+    <span class="tag">Обережно, рифи!</span>
+    <h3>Активні дієприкметники на -уч-, -юч-, -ач-, -яч- часто звучать неприродно</h3>
+    <p style="margin:0 0 10px">В українській мові такі форми вживаємо обережно. Найчастіше їх краще замінити підрядною частиною, іменником або прикметником.</p>
+    <table class="stack">
+     <thead><tr><th>Неправильно</th><th>Правильно</th></tr></thead>
+     <tbody>
+      <tr><td class="no">Відстаючий учень</td><td class="yes">Учень, який відстає</td></tr>
+      <tr><td class="no">Відпочиваючий чоловік</td><td class="yes">Чоловік, що відпочиває (відпочивальник)</td></tr>
+      <tr><td class="no">Подорожуючий юнак</td><td class="yes">Юнак, який подорожує (подорожній)</td></tr>
+      <tr><td class="no">Захоплююча подорож</td><td class="yes">Захоплива (приваблива, принадна) подорож</td></tr>
+      <tr><td class="no">Хвилюючі слова</td><td class="yes">Слова, що хвилюють (зворушливі слова)</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="card wide">
+    <span class="tag">Яблуневий сад</span>
+    <h3>НЕ з дієприкметниками: разом чи окремо?</h3>
+    <div class="two">
+     <div class="box act"><h4>Разом</h4>
+      <ul class="ex"><li>якщо дієприкметник <b>не має залежних слів</b>: червоніли <mark>незірвані</mark> яблука</li><li>якщо без «не» слово не вживається: <mark>ненавидів → ненависний</mark></li></ul>
+     </div>
+     <div class="box pas"><h4>Окремо</h4>
+      <ul class="ex"><li>якщо є <b>залежні слова</b>: <mark>не зірвані вранці</mark> яблука; <mark>ще не зірвані</mark> яблука</li><li>якщо є <b>протиставлення</b> з «а»: яблука <mark>не зірвані, а струшені</mark></li><li>якщо дієприкметник є <b>присудком</b>: яблука <mark>не зірвані</mark></li></ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.game{background:var(--deep);color:#fff}
+.game h2{color:#fff}
+.game .sub{color:light-dark(#cdeef0,#a9c2c8);margin:0 0 20px;max-width:46em}
+.crys{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px;font-weight:700}
+.crys svg{width:30px;height:38px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}
+.st{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:12px;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;transition:transform .2s}
+.st:hover{transform:translateY(-3px)}
+.st.on{background:var(--sun);color:#13303d;border-color:var(--sun)}
+.st.done{border-color:#6ad0ff}
+.st svg{width:44px;height:44px}
+.st b{display:block;font-size:15px;line-height:1.2}.st small{font-size:13px;opacity:.85}
+.panel{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(18px,3vw,32px);min-height:380px}
+.ph{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
+.ph svg{width:96px;height:96px}
+.ph p{margin:0;color:var(--soft)}
+.q{border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--bg);color:var(--ink);border-color:var(--line);padding:8px 14px}
+.opt:hover{border-color:var(--sea)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:15px;color:var(--soft)}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip button{min-height:36px;padding:2px 10px;font-size:14px;background:var(--sand);color:var(--ink)}
+.chip.ok{border-color:var(--ok)}.chip.bad{border-color:var(--bad)}
+.inrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+input[type=text],textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input.ok{border-color:var(--ok)}input.bad{border-color:var(--bad)}
+.mini{font-size:14px;color:var(--soft)}
+.act-b{background:var(--coral);color:#fff;font-weight:700;padding:10px 20px}
+.act-b.sec{background:var(--sand);color:var(--ink)}
+.res{margin-top:16px;padding:16px;border-radius:18px;background:light-dark(#e6f7ef,#163f2e);display:none}
+.res.show{display:block}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.found span{background:var(--sand);border-radius:8px;padding:2px 8px;font-weight:500}
+.prompt-pic{width:100%;max-width:520px;height:auto;border-radius:18px;display:block;margin:0 0 14px}
+@media(max-width:600px){.inrow{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:52px minmax(0,1fr);align-items:start;gap:12px}.ph svg{width:52px;height:52px}.ph p{grid-column:1/-1}.ph>div{display:contents}.ph h3{align-self:center;margin:0}.panel{padding:16px;border-radius:20px}.q{padding:12px}.st{grid-template-columns:36px minmax(0,1fr);padding:10px;gap:8px}.st svg{width:36px;height:36px}.opt{flex:1 1 auto}}
+</style>
+<section class="band game" id="game">
+ <div class="wrap">
+  <h2>Гра: 7 кристалів для Маяка Ознак</h2>
+  <p class="sub">Обирай станцію на мапі, виконуй завдання і забирай кристал. Коли зберуться всі сім, маяк знову засвітиться, а ти отримаєш грамоту юнги.</p>
+  <div class="crys" id="crys" aria-live="polite"></div>
+  <div class="map" id="map"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+.fin{background:var(--sand);color:#13303d;text-align:center}
+.fin svg{width:min(260px,70vw);height:auto}
+.cert{max-width:620px;margin:0 auto;background:#fff;border:6px double var(--coral);border-radius:24px;padding:24px}
+.cert h3{font-size:30px}
+.cert input{max-width:340px;margin:8px auto;display:block;text-align:center;background:#fffaf0;color:#13303d}
+.lamp-off .beam{opacity:0}.beam{transition:opacity 1s}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+</style>
+<section class="band fin" id="fin">
+ <div class="wrap">
+  <div class="cert">
+   <svg viewBox="0 0 200 220" id="tower" class="lamp-off" aria-label="Маяк Ознак">
+    <circle cx="100" cy="46" r="60" fill="#ffd95a" opacity=".55" class="beam"/>
+    <path d="M70 200l12-140h36l12 140z" fill="#fff" stroke="#13303d" stroke-width="3"/>
+    <path d="M78 100h44l2 24h-48zm-4 50h52l2 24h-56z" fill="#ff5b3a"/>
+    <rect x="76" y="34" width="48" height="28" rx="5" fill="#13303d"/>
+    <rect x="82" y="38" width="36" height="20" rx="3" fill="#ffe680" class="beam"/>
+    <path d="M70 34l30-24 30 24z" fill="#ff5b3a"/>
+    <path d="M20 205q80-18 160 0v10H20z" fill="#0e8a9a"/>
+   </svg>
+   <h3 id="finT">Маяк поки що темний</h3>
+   <p id="finP">Збери всі 7 кристалів, і тут з’явиться твоя грамота.</p>
+   <div id="finName" hidden>
+    <label for="nm" class="mini" style="color:#5a6f78">Впиши своє ім’я для грамоти:</label>
+    <input type="text" id="nm" placeholder="Ім’я та прізвище">
+    <p style="font-size:20px;margin:6px 0 0"><b id="nmOut">Юнга</b> — почесний доглядач Маяка Ознак і знавець дієприкметників!</p>
+    <p class="mini" id="score" style="color:#5a6f78"></p>
+    <button class="act-b sec" id="reset" style="margin-top:6px">Пройти гру знову</button>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>Матеріал для 7 класу за темою «Дієприкметник як особлива форма дієслова».</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="i-crystal"><path d="M15 2l12 12-12 22L3 14z" fill="currentColor"/><path d="M15 2l12 12H3z" fill="#fff" opacity=".45"/></g>
+  <g id="i1"><circle cx="50" cy="50" r="46" fill="#6ad0ff"/><path d="M14 62q36-10 72 0v24H14z" fill="#f6d488"/><path d="M30 60l6-30h4l2 30z" fill="#8a5a2b"/><rect x="34" y="22" width="34" height="24" rx="3" fill="#fff" stroke="#13303d" stroke-width="3"/><path d="M40 30h22M40 37h16" stroke="#ff5b3a" stroke-width="3"/></g>
+  <g id="i2"><circle cx="50" cy="50" r="46" fill="#ffe3a8"/><path d="M24 40h22l-4 36H28z" fill="#0e8a9a"/><path d="M54 40h22l-4 36H58z" fill="#ff5b3a"/><path d="M22 40h26M52 40h26" stroke="#13303d" stroke-width="4" stroke-linecap="round"/><text x="35" y="66" font-size="18" fill="#fff" text-anchor="middle" font-family="Rubik" font-weight="700">А</text><text x="65" y="66" font-size="18" fill="#fff" text-anchor="middle" font-family="Rubik" font-weight="700">П</text></g>
+  <g id="i3"><circle cx="50" cy="50" r="46" fill="#ff8a6a"/><path d="M22 62h56l-8 14H30z" fill="#13303d"/><path d="M30 50h40v12H30z" fill="#5a6f78"/><path d="M54 22l14 6-18 26-8-4z" fill="#8a5a2b"/><rect x="58" y="16" width="20" height="12" rx="2" transform="rotate(25 68 22)" fill="#cfd8dc"/><g fill="#ffd95a"><circle cx="38" cy="44" r="3"/><circle cx="46" cy="38" r="2"/><circle cx="30" cy="40" r="2"/></g></g>
+  <g id="i4"><circle cx="50" cy="50" r="46" fill="#5a4a8a"/><path d="M16 80q4-46 34-52 30 6 34 52z" fill="#2a2250"/><path d="M38 80q2-22 12-26 10 4 12 26z" fill="#13303d"/><g fill="#6ad0ff"><path d="M28 70l4-10 4 10z"/><path d="M66 66l4-12 4 12z"/></g><text x="50" y="44" font-size="14" fill="#ffd95a" text-anchor="middle" font-family="Rubik" font-weight="700">г→ж</text></g>
+  <g id="i5"><circle cx="50" cy="50" r="46" fill="#2f8f3e"/><path d="M30 80V54M70 80V50" stroke="#5a3a20" stroke-width="6"/><circle cx="30" cy="44" r="16" fill="#1e6b2d"/><circle cx="70" cy="40" r="18" fill="#1e6b2d"/><path d="M42 72l16-16M42 56l16 16" stroke="#ff5b3a" stroke-width="6" stroke-linecap="round"/></g>
+  <g id="i6"><circle cx="50" cy="50" r="46" fill="#bfe9a8"/><path d="M50 84V50" stroke="#8a5a2b" stroke-width="7"/><circle cx="50" cy="40" r="24" fill="#3f9a4c"/><g fill="#ff3d3d"><circle cx="40" cy="36" r="6"/><circle cx="58" cy="44" r="6"/><circle cx="52" cy="28" r="5"/></g><circle cx="30" cy="76" r="6" fill="#ff3d3d"/></g>
+  <g id="i7"><circle cx="50" cy="50" r="46" fill="#13303d"/><circle cx="50" cy="30" r="22" fill="#ffd95a" opacity=".5"/><path d="M40 86l4-48h12l4 48z" fill="#fff"/><path d="M42 56h16v8H42z" fill="#ff5b3a"/><rect x="40" y="24" width="20" height="14" rx="2" fill="#ffe680"/><path d="M38 24l12-10 12 10z" fill="#ff5b3a"/></g>
+ </defs>
+</svg>
+
+<script>
+{
+const KEY='ostriv-diepr-v1';
+let state={done:{},score:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)state=Object.assign(state,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().trim().replace(/[’'ʼ`´]/g,'’').replace(/\s+/g,' ');
+const icon=(id,vb='0 0 100 100')=>`<svg viewBox="${vb}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const ST=[
+ {id:1,name:'Бухта Визначень',sub:'тест',icon:'i1',color:'#6ad0ff',
+  intro:'Хвилі винесли на берег пляшки із записками. Кристал віддасть лише той, хто впізнає дієприкметник серед інших слів.',type:'mc',
+  items:[
+   {q:'Що таке дієприкметник?',o:['Особлива форма дієслова, що виражає ознаку предмета за дією','Самостійна частина мови, що означає ознаку предмета','Форма прикметника, що означає дію'],a:0},
+   {q:'Яке слово є дієприкметником?',o:['зелений','зеленіючий','зелень','зеленувато'],a:1},
+   {q:'На які питання відповідає дієприкметник?',o:['що робити? що зробити?','який? яка? яке? які?','як? де? коли?'],a:1},
+   {q:'Знайди дієприкметник: «Над морем кружляли білі чайки, а на березі лежав розбитий човен».',o:['білі','кружляли','розбитий','березі'],a:2},
+   {q:'Як дієприкметник пов’язаний з іменником?',o:['Узгоджується з ним у роді, числі й відмінку','Ніяк не змінюється','Керує іменником, як дієслово'],a:0},
+   {q:'Що означає «побілілий»?',o:['такий, якого побілили','такий, який побілів','такий, що білий від природи'],a:1}
+  ]},
+ {id:2,name:'Сортувальна пристань',sub:'активні чи пасивні',icon:'i2',color:'#ffe3a8',
+  intro:'Буря змішала вантаж двох кораблів. Розклади слова: на корабель «Активний» — ті, що означають дію самого предмета, на корабель «Пасивний» — ті, де дію виконав хтось інший.',type:'sort',
+  items:[['жевріюча (надія)','А'],['ревучий (потік)','А'],['зів’ялі (квіти)','А'],['дрижачий (голос)','А'],['зміцнілі (м’язи)','А'],['почорнілий (пень)','А'],['розбитий (посуд)','П'],['викопана (морква)','П'],['побілені (стіни)','П'],['вишитий (рушник)','П'],['намальований (корабель)','П'],['забутий (ключ)','П']]},
+ {id:3,name:'Кузня суфіксів',sub:'утвори форму',icon:'i3',color:'#ff8a6a',
+  intro:'Коваль Суфікс кує дієприкметники з дієслів. Допоможи йому: впиши правильну форму (чоловічий рід, називний відмінок). Апостроф можна писати будь-який.',type:'input',
+  items:[
+   {w:'пишуть',h:'активний, теп. час',a:['пишучий']},
+   {w:'лежать',h:'активний, теп. час',a:['лежачий']},
+   {w:'сплять',h:'активний, теп. час',a:['сплячий']},
+   {w:'засмагнути',h:'активний, мин. час',a:['засмаглий']},
+   {w:'пожовтіти',h:'активний, мин. час',a:['пожовтілий']},
+   {w:'повеселіти',h:'активний, мин. час',a:['повеселілий']},
+   {w:'прочитати',h:'пасивний, мин. час',a:['прочитаний']},
+   {w:'зробити',h:'пасивний, мин. час',a:['зроблений']},
+   {w:'намалювати',h:'пасивний, мин. час',a:['намальований']},
+   {w:'озброїти',h:'пасивний, мин. час',a:['озброєний']}
+  ]},
+ {id:4,name:'Печера Чергувань',sub:'обери правильне',icon:'i4',color:'#5a4a8a',
+  intro:'У темній печері звуки перевдягаються: г стає ж, с — ш, д — дж. Обери, як правильно написати дієприкметник.',type:'mc',
+  items:[
+   {q:'зберегти →',o:['зберегений','збережений','зберігчений'],a:1},
+   {q:'оголосити →',o:['оголосений','оголошений','оголошенний'],a:1},
+   {q:'погодити →',o:['погоджений','погодений','погожений'],a:0},
+   {q:'об’їздити →',o:['об’їзджений','об’їжджений','об’їждений'],a:1},
+   {q:'знизити →',o:['знизений','зніжений','знижений'],a:2},
+   {q:'зобразити →',o:['зображений','зобразений','зображенний'],a:0},
+   {q:'стригти →',o:['стригений','стрижений','стриженний'],a:1}
+  ]},
+ {id:5,name:'Ліс Помилок',sub:'відредагуй',icon:'i5',color:'#2f8f3e',
+  intro:'У лісі ростуть криві фрази-колючки. Обери, як сказати по-справжньому по-українськи.',type:'mc',
+  items:[
+   {q:'Недільної днини алеями парку прогулюються <u>відпочиваючі кияни</u>.',o:['відпочиваючі кияни','кияни, які відпочивають','відпочилі кияни'],a:1},
+   {q:'<u>Сидячі на лавках люди</u> спілкуються між собою.',o:['Люди, що сидять на лавках,','Сидячі на лавках люди','Сидівші на лавках люди'],a:0},
+   {q:'На <u>молодь, люблячу розваги</u>, чекають кінотеатри.',o:['молодь, люблячу розваги','молодь, яка любить розваги','люблячу розваги молодь'],a:1},
+   {q:'Під вечір парк сповнюється <u>поспішаючими додому людьми</u>.',o:['поспішаючими додому людьми','поспішившими додому людьми','людьми, що поспішають додому'],a:2},
+   {q:'Нас чекала <u>захоплююча подорож</u>.',o:['захоплююча','захоплива','захоплена'],a:1},
+   {q:'<u>Відстаючий учень</u> попросив допомоги.',o:['Учень, який відстає,','Відстаючий учень','Відставший учень'],a:0},
+   {q:'Учитель сказав <u>хвилюючі слова</u>.',o:['хвилюючі слова','зворушливі слова','хвилювані слова'],a:1}
+  ]},
+ {id:6,name:'Яблуневий сад',sub:'не разом чи окремо',icon:'i6',color:'#bfe9a8',
+  intro:'Чарівні яблука знають правило про «не». Визнач, як писати виділене слово, — і сад віддасть кристал.',type:'mc',
+  items:[
+   {q:'Червоніли (не)зірвані яблука.',o:['разом','окремо'],a:0,e:'Немає залежних слів — пишемо разом.'},
+   {q:'Червоніли (не)зірвані вранці яблука.',o:['разом','окремо'],a:1,e:'Є залежне слово «вранці» — окремо.'},
+   {q:'Червоніли ще (не)зірвані яблука.',o:['разом','окремо'],a:1,e:'Є залежне слово «ще» — окремо.'},
+   {q:'Яблука (не)зірвані, а струшені.',o:['разом','окремо'],a:1,e:'Протиставлення з «а» — окремо.'},
+   {q:'Яблука (не)зірвані.',o:['разом','окремо'],a:1,e:'Дієприкметник є присудком — окремо.'},
+   {q:'Біля хати стояла (не)скошена трава.',o:['разом','окремо'],a:0,e:'Без залежних слів — разом.'},
+   {q:'Стояла (не)скошена косарями трава.',o:['разом','окремо'],a:1,e:'Є залежне слово «косарями» — окремо.'}
+  ]},
+ {id:7,name:'Маяк Ознак',sub:'творче завдання',icon:'i7',color:'#13303d',type:'creative',
+  intro:'Останній кристал — у самій лампі маяка. Він засвітиться лише від живих слів. Опиши вечір на острові (5–7 речень), ужий щонайменше 5 дієприкметників: і активних, і пасивних.'}
+];
+
+const crysEl=document.getElementById('crys'),mapEl=document.getElementById('map'),panel=document.getElementById('panel');
+let cur=1;
+
+function drawTop(){
+ const n=Object.keys(state.done).length;
+ crysEl.innerHTML='<span>Кристали: '+n+' / 7</span>'+ST.map(s=>`<svg viewBox="0 0 30 38" style="color:${state.done[s.id]?s.color:'rgba(255,255,255,.25)'}" aria-label="${state.done[s.id]?'зібрано':'не зібрано'}"><use href="#i-crystal"/></svg>`).join('');
+ mapEl.innerHTML=ST.map(s=>`<button class="st${s.id===cur?' on':''}${state.done[s.id]?' done':''}" data-s="${s.id}">${icon(s.icon)}<span><b>${s.id}. ${s.name}</b><small>${state.done[s.id]?'кристал зібрано ✓':s.sub}</small></span></button>`).join('');
+ const t=document.getElementById('tower');
+ if(n===7){t.classList.remove('lamp-off');document.getElementById('finT').textContent='Маяк Ознак знову світить!';document.getElementById('finP').textContent='Усі сім кристалів на місці. Кораблі-іменники знову бачать свої ознаки.';document.getElementById('finName').hidden=false;
+  const tot=ST.filter(s=>s.type!=='creative').reduce((a,s)=>a+(state.score[s.id]||0),0),max=ST.filter(s=>s.type!=='creative').reduce((a,s)=>a+s.items.length,0);
+  document.getElementById('score').textContent='Правильних відповідей з першої спроби: '+tot+' з '+max+'.';}
+ else{t.classList.add('lamp-off');document.getElementById('finT').textContent='Маяк поки що темний';document.getElementById('finP').textContent='Збери всі 7 кристалів (зараз: '+n+'), і тут з’явиться твоя грамота.';document.getElementById('finName').hidden=true}
+}
+
+function head(s){return `<div class="ph">${icon(s.icon)}<div><h3>Станція ${s.id}. ${s.name}</h3><p>${s.intro}</p></div></div>`}
+function resBox(){return '<div class="res" id="res"></div>'}
+
+function finish(s,right,total){
+ const first=!state.done[s.id];
+ state.done[s.id]=1;if(first||state.score[s.id]==null)state.score[s.id]=right;save();
+ const r=document.getElementById('res');r.classList.add('show');
+ const nx=ST.find(x=>!state.done[x.id]);
+ r.innerHTML=`<b>Кристал станції «${s.name}» твій!</b> ${total?`Правильно з першої спроби: ${right} з ${total}.`:''} ${nx?`<div style="margin-top:10px"><button class="act-b" data-go="${nx.id}">Далі: ${nx.name}</button></div>`:'<div style="margin-top:10px"><a class="btn" href="#fin">До маяка — по грамоту</a></div>'}`;
+ drawTop();
+}
+
+function renderMC(s){
+ const items=s.items.map((it,i)=>({...it,i,ord:s.id===6?it.o.map((_,k)=>k):shuffle(it.o.map((_,k)=>k))}));
+ panel.innerHTML=head(s)+items.map(it=>`<div class="q" data-q="${it.i}"><p>${it.i+1}. ${it.q}</p><div class="opts">${it.ord.map(k=>`<button class="opt" data-k="${k}">${it.o[k]}</button>`).join('')}</div><div class="fb"></div></div>`).join('')+resBox();
+ let right=0,ans=0;const tried={};
+ panel.querySelectorAll('.q').forEach(qe=>{
+  const it=s.items[+qe.dataset.q];
+  qe.addEventListener('click',e=>{
+   const b=e.target.closest('.opt');if(!b||b.disabled)return;
+   const k=+b.dataset.k,fb=qe.querySelector('.fb');
+   if(k===it.a){b.classList.add('ok');qe.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent='Правильно! '+(it.e||'');
+    if(!tried[qe.dataset.q])right++;ans++;if(ans===s.items.length)finish(s,right,s.items.length);}
+   else{b.classList.add('bad');b.disabled=true;tried[qe.dataset.q]=1;fb.className='fb bad';fb.textContent='Ой, хвиля збила з курсу. Спробуй ще раз!'+(s.id===6?' Подумай про залежні слова й протиставлення.':'');}
+  });
+ });
+}
+
+function renderSort(s){
+ const items=shuffle(s.items.map((x,i)=>[...x,i]));
+ panel.innerHTML=head(s)+`<div class="chips">${items.map(([w,,i])=>`<div class="chip" data-i="${i}"><span>${w}</span><button data-v="А">Активний</button><button data-v="П">Пасивний</button></div>`).join('')}</div><p class="mini" style="margin-top:12px">Підказка: постав питання «предмет сам це робить?»</p>`+resBox();
+ let right=0,ans=0;const tried={};
+ panel.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||c.classList.contains('ok'))return;
+  const it=s.items[+c.dataset.i];
+  if(b.dataset.v===it[1]){c.classList.remove('bad');c.classList.add('ok');c.querySelectorAll('button').forEach(x=>{if(x!==b)x.remove();else{x.disabled=true;x.style.background='var(--ok)';x.style.color='#fff'}});if(!tried[c.dataset.i])right++;ans++;if(ans===s.items.length)finish(s,right,s.items.length)}
+  else{c.classList.add('bad');tried[c.dataset.i]=1}
+ }));
+}
+
+function renderInput(s){
+ panel.innerHTML=head(s)+s.items.map((it,i)=>`<div class="inrow"><label for="f${i}"><b>${it.w}</b><br><span class="mini">${it.h}</span></label><input type="text" id="f${i}" autocomplete="off" spellcheck="false"><span class="fb" id="m${i}"></span></div>`).join('')+`<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="act-b" id="chk">Перевірити</button><button class="act-b sec" id="hint">Показати суфікси</button></div><p class="mini" id="hintT" hidden>Теперішній час: -уч- (-юч-), -ач- (-яч-). Минулий активний: -л-. Минулий пасивний: -н- (-ен-, -єн-), -т-. Пам’ятай про чергування: зробити → зро<b>бл</b>ений, озброїти → озбро<b>є</b>ний.</p>`+resBox();
+ const first={};let finished=false;
+ document.getElementById('hint').onclick=()=>{document.getElementById('hintT').hidden=false};
+ document.getElementById('chk').onclick=()=>{
+  let all=true;
+  s.items.forEach((it,i)=>{const f=document.getElementById('f'+i),m=document.getElementById('m'+i),ok=it.a.includes(norm(f.value));
+   if(first[i]==null&&f.value.trim())first[i]=ok;
+   f.className=ok?'ok':(f.value.trim()?'bad':'');m.className='fb '+(ok?'ok':'bad');m.textContent=ok?'✓':(f.value.trim()?'ще раз':'');if(ok)f.readOnly=true;else all=false});
+  if(all&&!finished){finished=true;finish(s,s.items.filter((_,i)=>first[i]).length,s.items.length)}
+ };
+}
+
+function renderCreative(s){
+ panel.innerHTML=head(s)+`
+ <svg class="prompt-pic" viewBox="0 0 520 220" role="img" aria-label="Вечірній острів: маяк, захід сонця, рибальський човен і чайки">
+  <defs><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset=".6" stop-color="#ff7a5c"/><stop offset="1" stop-color="#ffc23a"/></linearGradient></defs>
+  <rect width="520" height="220" fill="url(#ev)"/><circle cx="380" cy="150" r="36" fill="#ffe680"/>
+  <rect y="150" width="520" height="70" fill="#0b5d6e"/><g stroke="#ffe680" stroke-width="3" opacity=".7"><path d="M350 165h60M360 178h40M370 190h20"/></g>
+  <path d="M0 160q90-26 180 0v60H0z" fill="#2f5a3a"/><path d="M90 150l6-80h16l6 80z" fill="#fff"/><path d="M92 100h24v10H92z" fill="#ff5b3a"/><rect x="92" y="60" width="24" height="12" fill="#ffe680"/><path d="M88 60l16-12 16 12z" fill="#ff5b3a"/>
+  <path d="M104 66L0 40v50z" fill="#ffe680" opacity=".35"/>
+  <g transform="translate(260 172)"><path d="M-36 0h72l-12 14h-48z" fill="#5a3a20"/><path d="M0 0v-40" stroke="#13303d" stroke-width="3"/><path d="M3-38l26 34H3z" fill="#fff"/></g>
+  <g stroke="#13303d" stroke-width="3" fill="none"><path d="M200 60q7-7 14 0 7-7 14 0"/><path d="M300 40q6-6 12 0 6-6 12 0"/><path d="M450 70q5-5 10 0 5-5 10 0"/></g>
+ </svg>
+ <p class="mini">Слова-підказки: засвічений, сяючий, заснулий, втомлений, вкритий, розгойдуваний, потемнілий, зібраний, забутий, змоклий.</p>
+ <label for="tx" class="mini">Твій опис:</label>
+ <textarea id="tx" rows="7" placeholder="Сонце сідало за потемнілі хвилі..."></textarea>
+ <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="act-b" id="an">Знайти дієприкметники</button></div>
+ <div id="out"></div>
+ <div class="q" style="margin-top:14px"><p>Самоперевірка юнги:</p>
+  <label style="display:block"><input type="checkbox" class="ck"> У тексті є щонайменше 5 дієприкметників.</label>
+  <label style="display:block"><input type="checkbox" class="ck"> Є і активні, і пасивні.</label>
+  <label style="display:block"><input type="checkbox" class="ck"> Не вжито неправильних форм на зразок «відпочиваючий», «захоплюючий».</label>
+  <label style="display:block"><input type="checkbox" class="ck"> «Не» з дієприкметниками написано за правилом.</label>
+  <button class="act-b" id="fin7" style="margin-top:10px" disabled>Запалити маяк</button>
+ </div>`+resBox();
+ const tx=document.getElementById('tx');
+ try{tx.value=localStorage.getItem(KEY+'-text')||''}catch(e){}
+ tx.addEventListener('input',()=>{try{localStorage.setItem(KEY+'-text',tx.value)}catch(e){}});
+ const stop=new Set(['біла','білий','білі','біле','білу','білим','мала','мале','малий','малі','цілий','ціла','ціле','цілі','світлий','світла','світле','світлі','теплий','тепла','тепле','теплі','смілий','смілива','зелена','зелений','зелені','червоний','червона','червоні','червоне','чорний','чорна','чорні','синій','сині','була','було','були','мала','стала','стало','стали','лунала','чайки','тихий','тиха','тихе','тихі','тінь','вітер','золотий','золота','золоті','золоте','крутий','крута','святий','свята','багатий','багата','була','морська','земля','сила','скеля','могла','сонячний','сонячна','темний','темна','темні','рум’яний','рум’яна','дерев’яний','дерев’яна','скляний','скляна','кам’яний','кам’яна','кам’яні','його','весела','веселий','веселі','гарна','гарний','гарні','день','ранок','вечір','тепер','рідний','рідна','рідні','надія','лагідний','лагідна','ясний','ясна','ясне','ясні','величний','велична','легкий','легка','повільний','повільна','звичайний','звичайна','дивний','дивна','останній','останні','сільський','та','це','те','зелене','робота','висота','чистота','турбота','темнота','мета','пора','вода','ті','ще','якого','такий','така','тихо','потім','пала','упала','сіла','сіли','йшла','несла','плила','пливла','летіла','летіли','спала','спали','світила','світили','кричали','шуміли','гойдала','гойдали']);
+ document.getElementById('an').onclick=()=>{
+  const words=(tx.value.toLowerCase().match(/[а-яіїєґ’'ʼ-]+/gi)||[]).map(w=>w.replace(/['ʼ]/g,'’'));
+  const E='(ий|а|е|і|ого|ої|ому|им|их|ими|у|ій)$';
+  const isP=w=>w.length>4&&!stop.has(w)&&(new RegExp('(уч|юч|ач|яч)'+E).test(w)||/(іл|ял|[гкхмсзбпв]л)(ий|е|і|ого|ої|ому|им|их|ими|у|ій)$/.test(w)||new RegExp('(ен|єн|ан|ян)'+E).test(w)||new RegExp('[иуяіо]т'+E).test(w));
+  const cand=[...new Set(words.filter(isP))];
+  const bad=words.filter(w=>/^(відпочиваюч|подорожуюч|захоплююч|хвилююч|відстаюч|поспішаюч|сидяч|люблячу|оточуюч|бажаюч|існуюч|завідуюч|виступаюч)/.test(w));
+  const sent=(tx.value.match(/[.!?…]+/g)||[]).length;
+  document.getElementById('out').innerHTML=`<div class="res show"><b>Можливі дієприкметники (${cand.length}):</b><div class="found">${cand.map(w=>`<span>${esc(w)}</span>`).join('')||'<span>поки не знайдено</span>'}</div><p class="mini" style="margin:4px 0">Це автоматичний пошук за суфіксами — він може помилятися. Перевір кожне слово: чи означає воно ознаку за дією?</p>${bad.length?`<p class="mini" style="color:var(--bad);margin:4px 0">Схоже на «риф»: ${bad.map(esc).join(', ')}. Заміни зворотом «який/що + дієслово» або прикметником.</p>`:''}<p class="mini" style="margin:4px 0">Речень: ${sent}.</p></div>`;
+ };
+ const cks=[...panel.querySelectorAll('.ck')],b=document.getElementById('fin7');
+ cks.forEach(c=>c.onchange=()=>{b.disabled=!cks.every(x=>x.checked)||tx.value.trim().length<40});
+ tx.addEventListener('input',()=>{b.disabled=!cks.every(x=>x.checked)||tx.value.trim().length<40});
+ b.onclick=()=>finish(s,0,0);
+}
+
+function open(id,scroll){
+ cur=id;const s=ST.find(x=>x.id===id);
+ ({mc:renderMC,sort:renderSort,input:renderInput,creative:renderCreative})[s.type](s);
+ drawTop();if(scroll)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+mapEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)open(+b.dataset.s,true)});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go,true)});
+const nm=document.getElementById('nm'),nmOut=document.getElementById('nmOut');
+nm.value=state.name||'';nmOut.textContent=state.name||'Юнга';
+nm.addEventListener('input',()=>{state.name=nm.value;nmOut.textContent=nm.value.trim()||'Юнга';save()});
+document.getElementById('reset').onclick=()=>{state={done:{},score:{},name:state.name};save();open(1,false);document.getElementById('game').scrollIntoView({behavior:'smooth'})};
+open(ST.find(x=>!state.done[x.id])?.id||1,false);
+}
+</script>
+</body>
+</html>
